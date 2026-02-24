@@ -1,0 +1,15 @@
+[Unit]
+Description=MCP Log Collector Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mcp-log-collector
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+ExecStart=/usr/bin/python3 /opt/mcp-log-collector/server.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

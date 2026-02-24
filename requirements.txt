@@ -1,0 +1,13 @@
+# MCP Log Collector Client Requirements (for Windows)
+
+# MCP SDK
+mcp>=0.9.0
+
+# HTTP client
+httpx>=0.27.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Pydantic for data validation
+pydantic>=2.0.0

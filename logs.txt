@@ -1,0 +1,128 @@
+# Log Collection - 2026-02-19 17:10:46
+# Source: http://192.168.88.4:8000
+# Lines per file: 10
+================================================================================
+
+Log Collection from localhost.localdomain
+================================================================================
+
+================================================================================
+/var/log/audit/audit.log
+Description: Linux audit system logs - tracks security-relevant events
+================================================================================
+type=SYSCALL msg=audit(1771501245.211:1308): arch=c000003e syscall=42 success=yes exit=0 a0=17 a1=20ff200 a2=10 a3=7f4c27b8c8e0 items=0 ppid=864 pid=865 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="rclient" exe="/rationalVault/bin/rclient" subj=system_u:system_r:init_t:s0 key=(null)ARCH=x86_64 SYSCALL=connect AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root"
+type=PROCTITLE msg=audit(1771501245.211:1308): proctitle="/rationalVault/bin/rclient"
+type=AVC msg=audit(1771501245.249:1309): avc:  denied  { read } for  pid=865 comm="rclient" name="client.p12" dev="dm-0" ino=30185069 scontext=system_u:system_r:init_t:s0 tcontext=unconfined_u:object_r:default_t:s0 tclass=file permissive=1
+type=AVC msg=audit(1771501245.249:1309): avc:  denied  { open } for  pid=865 comm="rclient" path="/athinio/gClient/rClient/ssl/client.p12" dev="dm-0" ino=30185069 scontext=system_u:system_r:init_t:s0 tcontext=unconfined_u:object_r:default_t:s0 tclass=file permissive=1
+type=SYSCALL msg=audit(1771501245.249:1309): arch=c000003e syscall=257 success=yes exit=24 a0=ffffff9c a1=41250c a2=0 a3=0 items=0 ppid=864 pid=865 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="rclient" exe="/rationalVault/bin/rclient" subj=system_u:system_r:init_t:s0 key=(null)ARCH=x86_64 SYSCALL=openat AUID="unset" UID="root" GID="root" EUID="root" SUID="root" FSUID="root" EGID="root" SGID="root" FSGID="root"
+type=PROCTITLE msg=audit(1771501245.249:1309): proctitle="/rationalVault/bin/rclient"
+type=USER_ACCT msg=audit(1771501245.280:1310): pid=104567 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:accounting grantors=pam_unix,pam_localuser acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'UID="root" AUID="unset"
+type=USER_CMD msg=audit(1771501245.280:1311): pid=104567 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:unconfined_service_t:s0 msg='cwd="/opt/mcp-log-collector" cmd=7461696C202D6E203130202F7661722F6C6F672F61756469742F61756469742E6C6F67 exe="/usr/bin/sudo" terminal=? res=success'UID="root" AUID="unset"
+type=CRED_REFR msg=audit(1771501245.280:1312): pid=104567 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:setcred grantors=pam_env,pam_fprintd acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'UID="root" AUID="unset"
+type=USER_START msg=audit(1771501245.293:1313): pid=104567 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:unconfined_service_t:s0 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_systemd,pam_unix acct="root" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'UID="root" AUID="unset"
+
+================================================================================
+/var/log/secure
+Description: Security and authentication logs (RHEL/CentOS)
+================================================================================
+Feb 19 06:20:09 localhost sudo[11807]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Feb 19 06:20:09 localhost sudo[11807]: pam_unix(sudo:session): session closed for user root
+Feb 19 06:20:12 localhost systemd[11676]: pam_unix(systemd-user:session): session closed for user vignesh
+Feb 19 06:20:16 localhost sudo[11849]:    root : TTY=pts/0 ; PWD=/opt/mcp-log-collector-2/server ; USER=root ; COMMAND=/bin/systemctl status log-collector.service
+Feb 19 06:20:16 localhost sudo[11849]: pam_unix(sudo:session): session opened for user root by (uid=0)
+Feb 19 06:20:16 localhost sudo[11849]: pam_unix(sudo:session): session closed for user root
+Feb 19 06:25:01 localhost systemd[12281]: pam_unix(systemd-user:session): session opened for user vignesh by (uid=0)
+Feb 19 06:30:01 localhost systemd[20107]: pam_unix(systemd-user:session): session opened for user vignesh by (uid=0)
+Feb 19 06:35:02 localhost systemd[104028]: pam_unix(systemd-user:session): session opened for user vignesh by (uid=0)
+Feb 19 06:40:01 localhost systemd[104400]: pam_unix(systemd-user:session): session opened for user vignesh by (uid=0)
+
+================================================================================
+/var/log/auth.log
+Description: Authentication logs (Debian/Ubuntu)
+================================================================================
+ERROR: tail: cannot open '/var/log/auth.log' for reading: No such file or directory
+
+================================================================================
+/var/log/syslog
+Description: General system logs (Debian/Ubuntu)
+================================================================================
+ERROR: tail: cannot open '/var/log/syslog' for reading: No such file or directory
+
+================================================================================
+/var/log/messages
+Description: General system logs (RHEL/CentOS)
+================================================================================
+Feb 19 06:40:11 localhost systemd[1]: Removed slice User Slice of UID 1000.
+Feb 19 06:40:39 localhost dbus-daemon[817]: [system] Activating via systemd: service name='org.fedoraproject.Setroubleshootd' unit='setroubleshootd.service' requested by ':1.7' (uid=0 pid=753 comm="/usr/sbin/sedispatch " label="system_u:system_r:auditd_t:s0")
+Feb 19 06:40:39 localhost systemd[1]: Starting SETroubleshoot daemon for processing new SELinux denial logs...
+Feb 19 06:40:39 localhost dbus-daemon[817]: [system] Successfully activated service 'org.fedoraproject.Setroubleshootd'
+Feb 19 06:40:39 localhost systemd[1]: Started SETroubleshoot daemon for processing new SELinux denial logs.
+Feb 19 06:40:40 localhost setroubleshoot[104549]: failed to retrieve rpm info for /rationalVault/log/rationalclient.log
+Feb 19 06:40:40 localhost dbus-daemon[817]: [system] Activating service name='org.fedoraproject.SetroubleshootPrivileged' requested by ':1.1183' (uid=991 pid=104549 comm="/usr/libexec/platform-python -Es /usr/sbin/setroub" label="system_u:system_r:setroubleshootd_t:s0") (using servicehelper)
+Feb 19 06:40:41 localhost dbus-daemon[817]: [system] Successfully activated service 'org.fedoraproject.SetroubleshootPrivileged'
+Feb 19 06:40:44 localhost setroubleshoot[104549]: SELinux is preventing /rationalVault/bin/rclient from append access on the file /rationalVault/log/rationalclient.log. For complete SELinux messages run: sealert -l fb4a28da-2f35-4f7f-a347-95eb546277bf
+Feb 19 06:40:44 localhost setroubleshoot[104549]: SELinux is preventing /rationalVault/bin/rclient from append access on the file /rationalVault/log/rationalclient.log.#012#012*****  Plugin catchall_labels (83.8 confidence) suggests   *******************#012#012If you want to allow rclient to have append access on the rationalclient.log file#012Then you need to change the label on /rationalVault/log/rationalclient.log#012Do#012# semanage fcontext -a -t FILE_TYPE '/rationalVault/log/rationalclient.log'#012where FILE_TYPE is one of the following: NetworkManager_tmp_t, NetworkManager_unit_file_t, abrt_tmp_t, abrt_unit_file_t, abrt_upload_watch_tmp_t, abrt_var_cache_t, accountsd_unit_file_t, admin_crontab_tmp_t, alsa_lock_t, alsa_tmp_t, alsa_unit_file_t, amanda_tmp_t, amanda_unit_file_t, antivirus_tmp_t, antivirus_unit_file_t, apcupsd_lock_t, apcupsd_tmp_t, apcupsd_unit_file_t, apmd_lock_t, apmd_tmp_t, apmd_unit_file_t, arpwatch_tmp_t, arpwatch_unit_file_t, asterisk_tmp_t, auditadm_sudo_tmp_t, auditd_etc_t, auditd_tmp_t, auditd_unit_file_t, automount_lock_t, automount_tmp_t, automount_unit_file_t, avahi_unit_file_t, awstats_tmp_t, bacula_tmp_t, bcfg2_unit_file_t, binfmt_misc_fs_t, bitlbee_tmp_t, blueman_tmp_t, bluetooth_helper_tmp_t, bluetooth_helper_tmpfs_t, bluetooth_lock_t, bluetooth_tmp_t, bluetooth_unit_file_t, boinc_project_tmp_t, boinc_tmp_t, boinc_unit_file_t, bootloader_tmp_t, bpf_t, brltty_unit_file_t, bugzilla_tmp_t, bumblebee_unit_file_t, cache_home_t, cardmgr_dev_t, ccs_tmp_t, cdcc_tmp_t, certmonger_tmp_t, certmonger_unit_file_t, cgdcbxd_unit_file_t, cgroup_t, chrome_sandbox_tmp_t, chronyd_tmp_t, chronyd_unit_file_t, cinder_api_tmp_t, cinder_api_unit_file_t, cinder_backup_tmp_t, cinder_backup_unit_file_t, cinder_scheduler_tmp_t, cinder_scheduler_unit_file_t, cinder_volume_tmp_t, cinder_volume_unit_file_t, cloud_init_tmp_t, cloud_init_unit_file_t, cluster_tmp_t, cluster_unit_file_t, cobbler_tmp_t, cockpit_tmp_t, cockpit_tmpfs_t, cockpit_unit_file_t, collectd_script_tmp_t, collectd_unit_file_t, colord_tmp_t, colord_unit_file_t, comsat_tmp_t, condor_master_tmp_t, condor_schedd_tmp_t, condor_startd_tmp_t, condor_unit_file_t, condor_var_lock_t, config_home_t, conman_tmp_t, conman_unit_file_t, conntrackd_unit_file_t, conntrackd_var_lock_t, consolekit_log_t, consolekit_unit_file_t, container_file_t, container_lock_t, container_ro_file_t, container_runtime_tmp_t, container_unit_file_t, container_var_lib_t, couchdb_tmp_t, couchdb_unit_file_t, cpuplug_lock_t, crack_tmp_t, crond_tmp_t, crond_unit_file_t, crontab_tmp_t, ctdbd_tmp_t, cups_pdf_tmp_t, cupsd_lock_t, cupsd_lpd_tmp_t, cupsd_tmp_t, cupsd_unit_file_t, cvs_tmp_t, cyphesis_tmp_t, cyrus_tmp_t, data_home_t, dbadm_sudo_tmp_t, dbskkd_tmp_t, dbus_home_t, dcc_client_tmp_t, dcc_dbclean_tmp_t, dccd_tmp_t, dccifd_tmp_t, dccm_tmp_t, ddclient_tmp_t, deltacloudd_tmp_t, denyhosts_var_lock_t, device_t, devicekit_tmp_t, dhcpc_tmp_t, dhcpd_tmp_t, dhcpd_unit_file_t, dirsrv_tmp_t, dirsrv_unit_file_t, dirsrv_var_lock_t, dirsrvadmin_lock_t, dirsrvadmin_tmp_t, dirsrvadmin_unit_file_t, disk_munin_plugin_tmp_t, dkim_milter_tmp_t, dnsmasq_tmp_t, dnsmasq_unit_file_t, dnssec_trigger_tmp_t, dnssec_trigger_unit_file_t, dovecot_auth_tmp_t, dovecot_deliver_tmp_t, dovecot_tmp_t, drbd_lock_t, drbd_tmp_t, etc_aliases_t, etc_runtime_t, exim_tmp_t, fail2ban_tmp_t, faillog_t, fenced_lock_t, fenced_tmp_t, firewalld_tmp_t, firewalld_unit_file_t, firewallgui_tmp_t, fprintd_tmp_t, freeipmi_bmc_watchdog_unit_file_t, freeipmi_ipmidetectd_unit_file_t, freeipmi_ipmiseld_unit_file_t, fsadm_tmp_t, fsdaemon_tmp_t, ftpd_lock_t, ftpd_tmp_t, ftpd_unit_file_t, ftpdctl_tmp_t, fwupd_unit_file_t, games_tmp_t, games_tmpfs_t, gconf_home_t, gconf_tmp_t, geoclue_tmp_t, getty_lock_t, getty_tmp_t, getty_unit_file_t, git_script_tmp_t, gkeyringd_gnome_home_t, gkeyringd_tmp_t, glance_api_unit_file_t, glance_registry_tmp_t, glance_registry_unit_file_t, glance_scrubber_unit_file_t, glance_tmp_t, gnome_home_t, gpg_agent_tmp_t, gpg_agent_tmpfs_t, gpg_pinentry_tmp_t, gpg_pinentry_tmpfs_t, gpm_tmp_t, gssd_tmp_t, gssproxy_unit_file_t, gstreamer_home_t, haproxy_unit_file_t, hostapd_unit_file_t, hsqldb_tmp_t, hsqldb_unit_file_t, httpd_lock_t, httpd_php_tmp_t, httpd_suexec_tmp_t, httpd_tmp_t, httpd_unit_file_t, hwloc_dhwd_unit_t, hypervkvp_unit_file_t, hypervvssd_unit_file_t, icc_data_home_t, inetd_child_tmp_t, inetd_tmp_t, init_tmp_t, init_var_lib_t, init_var_run_t, initrc_state_t, initrc_tmp_t, initrc_var_run_t, innd_unit_file_t, insights_client_tmp_t, insights_client_unit_file_t, insights_client_var_lock_t, iodined_unit_file_t, ipmievd_lock_t, ipmievd_unit_file_t, ipsec_mgmt_lock_t, ipsec_mgmt_unit_file_t, ipsec_tmp_t, ipsec_var_run_t, iptables_lock_t, iptables_tmp_t, iptables_unit_file_t, iscsi_lock_t, iscsi_tmp_t, iscsi_unit_file_t, jetty_tmp_t, jetty_unit_file_t, kadmind_tmp_t, kdump_lock_t, kdump_unit_file_t, kdumpctl_tmp_t, kdumpgui_tmp_t, keepalived_tmp_t, keepalived_unit_file_t, keystone_tmp_t, keystone_unit_file_t, kismet_tmp_t, kismet_tmpfs_t, klogd_tmp_t, kmod_tmp_t, kmscon_unit_file_t, krb5_host_rcache_t, krb5_keytab_t, krb5kdc_lock_t, krb5kdc_tmp_t, ksmtuned_unit_file_t, ktalkd_tmp_t, ktalkd_unit_file_t, l2tpd_tmp_t, lastlog_t, ld_so_cache_t, ldconfig_tmp_t, likewise_pstore_lock_t, livecd_tmp_t, local_login_lock_t, locale_t, lockdev_lock_t, logrotate_lock_t, logrotate_mail_tmp_t, logrotate_tmp_t, logwatch_lock_t, logwatch_mail_tmp_t, logwatch_tmp_t, lpd_tmp_t, lpr_tmp_t, lsassd_tmp_t, lsmd_plugin_tmp_t, lsmd_unit_file_t, lttng_sessiond_unit_file_t, lvm_lock_t, lvm_tmp_t, lvm_unit_file_t, machineid_t, mail_munin_plugin_tmp_t, mailman_cgi_tmp_t, mailman_lock_t, mailman_mail_tmp_t, mailman_queue_tmp_t, mandb_lock_t, mdadm_tmp_t, mdadm_unit_file_t, mdadm_var_run_t, mediawiki_tmp_t, mip6d_unit_file_t, mnt_t, mock_tmp_t, modemmanager_unit_file_t, mojomojo_tmp_t, mongod_tmp_t, mongod_unit_file_t, motion_unit_file_t, mount_tmp_t, mount_var_run_t, mozilla_plugin_tmp_t, mozilla_plugin_tmpfs_t, mozilla_tmp_t, mozilla_tmpfs_t, mpd_tmp_t, mplayer_tmpfs_t, mrtg_lock_t, mrtg_tmp_t, mscan_tmp_t, munin_script_tmp_t, munin_tmp_t, mysqld_tmp_t, mysqld_unit_file_t, nagios_eventhandler_plugin_tmp_t, nagios_openshift_plugin_tmp_t, nagios_system_plugin_tmp_t, nagios_tmp_t, named_conf_t, named_tmp_t, named_unit_file_t, netlabel_mgmt_unit_file_t, netutils_tmp_t, neutron_tmp_t, neutron_unit_file_t, nfsd_tmp_t, nfsd_unit_file_t, ninfod_unit_file_t, nis_unit_file_t, nova_tmp_t, nova_unit_file_t, nscd_unit_file_t, nsd_tmp_t, ntop_tmp_t, ntpd_tmp_t, ntpd_unit_file_t, numad_unit_file_t, nut_unit_file_t, nut_upsd_tmp_t, nut_upsdrvctl_tmp_t, nut_upsmon_tmp_t, nx_server_tmp_t, oddjob_unit_file_t, opendnssec_tmp_t, opendnssec_unit_file_t, openshift_app_tmp_t, openshift_cgroup_read_tmp_t, openshift_cron_tmp_t, openshift_initrc_tmp_t, openshift_tmp_t, opensm_unit_file_t, openvpn_tmp_t, openvswitch_tmp_t, openvswitch_unit_file_t, openwsman_tmp_t, openwsman_unit_file_t, oracleasm_tmp_t, pam_timestamp_tmp_t, passenger_tmp_t, passwd_file_t, pcp_tmp_t, pdns_unit_file_t, pegasus_openlmi_storage_tmp_t, pegasus_tmp_t, pesign_tmp_t, pesign_unit_file_t, phc2sys_unit_file_t, piranha_web_tmp_t, pkcs11proxyd_unit_file_t, pkcs_slotd_lock_t, pkcs_slotd_tmp_t, pkcs_slotd_unit_file_t, pki_ra_lock_t, pki_tomcat_lock_t, pki_tomcat_tmp_t, pki_tomcat_unit_file_t, pki_tps_lock_t, podsleuth_tmp_t, podsleuth_tmpfs_t, policykit_tmp_t, polipo_unit_file_t, portmap_tmp_t, postfix_bounce_tmp_t, postfix_cleanup_tmp_t, postfix_local_tmp_t, postfix_map_tmp_t, postfix_pickup_tmp_t, postfix_pipe_tmp_t, postfix_qmgr_tmp_t, postfix_smtp_tmp_t, postfix_smtpd_tmp_t, postfix_virtual_tmp_t, postgresql_lock_t, postgresql_tmp_t, postgresql_unit_file_t, power_unit_file_t, pppd_lock_t, pppd_tmp_t, pppd_unit_file_t, prelink_tmp_t, prelude_lml_tmp_t, print_spool_t, procmail_tmp_t, prosody_tmp_t, prosody_unit_file_t, psad_tmp_t, ptp4l_unit_file_t, pulseaudio_tmpfs_t, puppet_tmp_t, puppetmaster_tmp_t, qpidd_tmp_t, rabbitmq_tmp_t, rabbitmq_unit_file_t, rabbitmq_var_lock_t, racoon_tmp_t, radiusd_unit_file_t, random_seed_t, rasdaemon_unit_file_t, rdisc_unit_file_t, realmd_tmp_t
+
+================================================================================
+/var/log/kern.log
+Description: Kernel logs
+================================================================================
+ERROR: tail: cannot open '/var/log/kern.log' for reading: No such file or directory
+
+================================================================================
+/var/log/apache2/access.log
+Description: Apache web server access logs
+================================================================================
+ERROR: tail: cannot open '/var/log/apache2/access.log' for reading: No such file or directory
+
+================================================================================
+/var/log/apache2/error.log
+Description: Apache web server error logs
+================================================================================
+ERROR: tail: cannot open '/var/log/apache2/error.log' for reading: No such file or directory
+
+================================================================================
+/var/log/nginx/access.log
+Description: Nginx web server access logs
+================================================================================
+ERROR: tail: cannot open '/var/log/nginx/access.log' for reading: No such file or directory
+
+================================================================================
+/var/log/nginx/error.log
+Description: Nginx web server error logs
+================================================================================
+ERROR: tail: cannot open '/var/log/nginx/error.log' for reading: No such file or directory
+
+================================================================================
+/var/log/mysql/error.log
+Description: MySQL error logs
+================================================================================
+ERROR: tail: cannot open '/var/log/mysql/error.log' for reading: No such file or directory
+
+================================================================================
+/var/log/postgresql/postgresql.log
+Description: PostgreSQL logs
+================================================================================
+ERROR: tail: cannot open '/var/log/postgresql/postgresql.log' for reading: No such file or directory
+
+================================================================================
+/var/log/fail2ban.log
+Description: Fail2ban intrusion prevention logs
+================================================================================
+ERROR: tail: cannot open '/var/log/fail2ban.log' for reading: No such file or directory
+
+================================================================================
+/var/log/cron
+Description: Cron job execution logs
+================================================================================
+Feb 19 06:40:01 localhost CROND[104407]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104408]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104420]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104424]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104423]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104442]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104436]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104445]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104453]: (root) CMD (/athinio/bin/rclient_restart.sh)
+Feb 19 06:40:01 localhost CROND[104484]: (vignesh) CMD (/athinio/bin/rclient_restart.sh)
+

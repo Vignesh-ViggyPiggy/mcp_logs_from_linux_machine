@@ -1,0 +1,16 @@
+# MCP Log Collector Server Requirements (for Linux)
+
+# FastAPI framework
+fastapi
+
+# ASGI server
+uvicorn[standard]
+
+# YAML configuration parsing
+pyyaml
+
+# Environment variable management
+python-dotenv
+
+# Pydantic for data validation
+pydantic

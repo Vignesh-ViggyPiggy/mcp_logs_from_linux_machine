@@ -1,0 +1,70 @@
+# Configuration for Log Collector MCP Server
+# Define which log files to collect from the local Linux system
+
+log_files:
+  # System audit logs
+  - path: /var/log/audit/audit.log
+    description: "Linux audit system logs - tracks security-relevant events"
+    requires_sudo: true
+  
+  # Authentication and security logs
+  - path: /var/log/secure
+    description: "Security and authentication logs (RHEL/CentOS)"
+    requires_sudo: true
+  
+  - path: /var/log/auth.log
+    description: "Authentication logs (Debian/Ubuntu)"
+    requires_sudo: true
+  
+  # System logs
+  - path: /var/log/syslog
+    description: "General system logs (Debian/Ubuntu)"
+    requires_sudo: true
+  
+  - path: /var/log/messages
+    description: "General system logs (RHEL/CentOS)"
+    requires_sudo: true
+  
+  # Kernel logs
+  - path: /var/log/kern.log
+    description: "Kernel logs"
+    requires_sudo: true
+  
+  # Application logs
+  - path: /var/log/apache2/access.log
+    description: "Apache web server access logs"
+    requires_sudo: true
+  
+  - path: /var/log/apache2/error.log
+    description: "Apache web server error logs"
+    requires_sudo: true
+  
+  - path: /var/log/nginx/access.log
+    description: "Nginx web server access logs"
+    requires_sudo: true
+  
+  - path: /var/log/nginx/error.log
+    description: "Nginx web server error logs"
+    requires_sudo: true
+  
+  # Database logs
+  - path: /var/log/mysql/error.log
+    description: "MySQL error logs"
+    requires_sudo: true
+  
+  - path: /var/log/postgresql/postgresql.log
+    description: "PostgreSQL logs"
+    requires_sudo: true
+  
+  # Fail2ban
+  - path: /var/log/fail2ban.log
+    description: "Fail2ban intrusion prevention logs"
+    requires_sudo: true
+  
+  # Cron logs
+  - path: /var/log/cron
+    description: "Cron job execution logs"
+    requires_sudo: true
+
+# Note: Not all log files may exist on every system
+# The server will handle missing files gracefully
